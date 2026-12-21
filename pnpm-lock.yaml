@@ -182,8 +182,8 @@ importers:
         specifier: ^2.0.0
         version: 2.5.0
       hono:
-        specifier: ^4.13.0
-        version: 4.13.27
+        specifier: ^5.0.3
+        version: 5.0.3
       jose:
         specifier: ^6
         version: 6.3.1
@@ -1351,9 +1351,9 @@ packages:
     resolution: {integrity: sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==}
     engines: {node: '>= 0.4'}
 
-  hono@4.13.27:
-    resolution: {integrity: sha512-5C6wX4P3eIpQpE7bLNu5ED904q9OrKPP4DkXBlu/PAW20332ttTi/bbZF9j5PC60g7jkSxe6BOzkB6XLciq2mQ==}
-    engines: {node: '>=16.9.0'}
+  hono@5.0.3:
+    resolution: {integrity: sha512-2xMH6gh8+aX9cAOtx+IflNZIwEHP5tvs7ENACWW07kyAIAdSqKl3XkfcTvZLfIgmAuPvhOSVcCW6toMOMpHANw==}
+    engines: {node: '>=22.12.0'}
 
   hosted-git-info@9.0.3:
     resolution: {integrity: sha512-Hc+ghLoSt6QaYZUv0WBiIvmMDZuZZ7oaDvdH8MbfOO4lOsxdXLEvuC6ePoGs9H1X9oCLyq6+NVN0MKqD+ydxyg==}
@@ -2775,7 +2775,7 @@ snapshots:
     dependencies:
       function-bind: 1.1.2
 
-  hono@4.13.27: {}
+  hono@5.0.3: {}
 
   hosted-git-info@9.0.3:
     dependencies:
