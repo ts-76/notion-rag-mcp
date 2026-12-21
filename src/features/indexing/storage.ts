@@ -229,10 +229,7 @@ export function isMissingFtsTableError(error: unknown) {
   return message.includes("notion_chunks_fts") && message.includes("no such table");
 }
 
-export async function deleteStaleVectors(
-  env: NotionRagMcpBindings,
-  chunkIds: readonly string[],
-) {
+export async function deleteStaleVectors(env: NotionRagMcpBindings, chunkIds: readonly string[]) {
   const vectorize = requireVectorize(env);
   for (let index = 0; index < chunkIds.length; index += 100) {
     const ids = chunkIds.slice(index, index + 100);

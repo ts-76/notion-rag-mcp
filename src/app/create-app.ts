@@ -13,7 +13,7 @@ import {
   runNotionReindexWorkflow,
 } from "../features/indexing/indexer";
 import { auditNotionSourceIndex } from "../features/indexing/audit";
-import { getNotionReindexStatus, startNotionReindex } from "../features/management/reindex";
+import { startNotionReindex } from "../features/management/reindex";
 import { listNotionSources, upsertNotionSource } from "../features/management/sources";
 import { createNotionRagMcpServer } from "../features/mcp/server";
 import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from "cloudflare:workers";
@@ -30,8 +30,9 @@ export { startScheduledNotionReindexes } from "../features/indexing/indexer";
 export function createNotionRagMcpHonoApp() {
   const app = new Hono<{ Bindings: NotionRagMcpBindings }>();
   app.get("/health", () => jsonResponse({ status: "ok", app: notionRagMcpApp.name }));
-  app.all("/mcp", async (context) =>
-    await handleNativeMcpRequest(context, createNotionRagMcpServer),
+  app.all(
+    "/mcp",
+    async (context) => await handleNativeMcpRequest(context, createNotionRagMcpServer),
   );
   app.get("/sources", async (context) => jsonResponse(await listNotionSources(context.env)));
   app.put("/sources/:pageId", async (context) => {

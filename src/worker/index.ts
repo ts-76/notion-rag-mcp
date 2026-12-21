@@ -13,7 +13,8 @@ export {
 export const notionRagMcpCloudflareWorker = {
   async fetch(request: Request, env: NotionRagMcpBindings): Promise<Response> {
     const { hostname, pathname } = new URL(request.url);
-    const internal = hostname === "notion-rag-mcp.internal" && pathname === "/internal/workflow-step";
+    const internal =
+      hostname === "notion-rag-mcp.internal" && pathname === "/internal/workflow-step";
     if (pathname !== "/health" && !internal) {
       const failure = await validateAccess(request, env);
       if (failure) return failure;

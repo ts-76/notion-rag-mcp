@@ -6,10 +6,7 @@ import { discoverNotionDatabaseForWorkflow, discoverNotionPageForWorkflow } from
 import { indexNotionPage } from "./page-persistence";
 import type { NotionWorkflowStepRequest } from "./workflow-types";
 
-export async function executeNotionWorkflowStep(
-  env: NotionRagMcpBindings,
-  rawRequest: unknown,
-) {
+export async function executeNotionWorkflowStep(env: NotionRagMcpBindings, rawRequest: unknown) {
   const request = parseNotionWorkflowStepRequest(rawRequest);
   switch (request.type) {
     case "discover-page":

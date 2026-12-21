@@ -1,7 +1,4 @@
-import type {
-  NotionRagMcpBindings,
-  NotionReindexWorkflowPayload,
-} from "../../worker/bindings";
+import type { NotionRagMcpBindings, NotionReindexWorkflowPayload } from "../../worker/bindings";
 import { extractNotionPageTitle, normalizeNotionId, type NotionPage } from "../notion/content";
 import { createIndexingNotionClient } from "../notion/client";
 import { discoverNotionPageRefs } from "./indexer";

@@ -36,14 +36,17 @@ export function createNotionRagMcpServer(env: NotionRagMcpBindings) {
     "notion_source_upsert",
     {
       title: "Add or update Notion source",
-      description: "Register a root Notion page as an index source. The integration must have access to the page.",
+      description:
+        "Register a root Notion page as an index source. The integration must have access to the page.",
       inputSchema: z.object({
         pageId: z.string().min(1).max(64),
         name: z.string().min(1).max(200).optional(),
       }),
     },
     async ({ pageId, name }) =>
-      toolResult(await upsertNotionSource({ env, pageId, ...(name === undefined ? {} : { name }) })),
+      toolResult(
+        await upsertNotionSource({ env, pageId, ...(name === undefined ? {} : { name }) }),
+      ),
   );
   server.registerTool(
     "notion_source_list",

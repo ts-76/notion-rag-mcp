@@ -46,7 +46,12 @@ export async function startNotionReindex(env: NotionRagMcpBindings, sourceId: st
     if (!active) {
       throw new Error("notion_reindex_job_conflict");
     }
-    return { jobId: active.job_id, sourceId: active.source_id, status: active.status, alreadyRunning: true };
+    return {
+      jobId: active.job_id,
+      sourceId: active.source_id,
+      status: active.status,
+      alreadyRunning: true,
+    };
   }
   const payload: NotionReindexWorkflowPayload = {
     jobId,

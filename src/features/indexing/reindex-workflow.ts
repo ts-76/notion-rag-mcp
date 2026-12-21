@@ -1,7 +1,4 @@
-import type {
-  NotionRagMcpBindings,
-  NotionReindexWorkflowPayload,
-} from "../../worker/bindings";
+import type { NotionRagMcpBindings, NotionReindexWorkflowPayload } from "../../worker/bindings";
 import { isPermanentNotionAccessError } from "../notion/client";
 import { indexNotionSource } from "./source-index";
 import { requireNotionRagDb, updateIndexJob } from "./storage";

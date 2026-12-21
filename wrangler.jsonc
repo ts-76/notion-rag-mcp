@@ -60,7 +60,7 @@
   }
 
   // Required secrets before deployment:
-  //   bunx wrangler secret put NOTION_API_TOKEN
+  //   pnpm exec wrangler secret put NOTION_API_TOKEN
   // Set ACCESS_TEAM_DOMAIN and ACCESS_AUD in Worker settings (see README).
   // External-link indexing is disabled unless exact trusted hosts are listed in vars:
   //   "NOTION_EXTERNAL_HOST_ALLOWLIST": "docs.example.com,handbook.example.com"

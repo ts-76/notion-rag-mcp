@@ -56,7 +56,7 @@ Cloudflare Access の Managed OAuth で MCP クライアントを認証します
 
 上のボタンは、リポジトリを自分の GitHub アカウントへ複製し、Workers Builds でデプロイします。D1、Vectorize、Workers AI、Browser Rendering、Workflows のバインディングは `wrangler.jsonc` から作成・接続され、`deploy` スクリプトで D1 migration を適用してから Worker を公開します。
 
-Workers Builds のコマンドは、Build command を `bun run build`、Deploy command を `bun run deploy` に設定してください。`build` スクリプトは `wrangler deploy --dry-run` でWorkerをコンパイル・検証し、実際の公開とD1 migrationは `deploy` スクリプトだけが行います。現行Wranglerには `wrangler build` コマンドはありません。
+Workers Builds のコマンドは、Build command を `pnpm run build`、Deploy command を `pnpm run deploy` に設定してください。`build` スクリプトは `wrangler deploy --dry-run` でWorkerをコンパイル・検証し、実際の公開とD1 migrationは `deploy` スクリプトだけが行います。現行Wranglerには `wrangler build` コマンドはありません。
 
 セットアップ画面では `NOTION_API_TOKEN` を入力します。この値はリポジトリには含めず、Worker secret として保存します。Notion integration には対象のページ・データベースを共有してください。
 
@@ -73,8 +73,8 @@ Workers Builds のコマンドは、Build command を `bun run build`、Deploy c
 3. Worker に次の2項目を設定します。Wrangler を使う場合は以下のコマンドで値を入力できます。
 
 ```sh
-bunx wrangler secret put ACCESS_TEAM_DOMAIN
-bunx wrangler secret put ACCESS_AUD
+pnpm exec wrangler secret put ACCESS_TEAM_DOMAIN
+pnpm exec wrangler secret put ACCESS_AUD
 ```
 
 - `ACCESS_TEAM_DOMAIN` は Zero Trust のチームドメインです（例 `example.cloudflareaccess.com`）。`https://` やパスは含めません。
@@ -89,9 +89,9 @@ Worker は `Cf-Access-Jwt-Assertion` の署名、発行元、AUD、有効期限�
 ## ローカル検証
 
 ```sh
-bun install
-bun run lint:secrets
-bun run check
+pnpm install --frozen-lockfile
+pnpm run lint:secrets
+pnpm run check
 ```
 
 ## 将来の Cloudflare セットアップ
@@ -103,7 +103,7 @@ bun run check
 3. `NOTION_API_TOKEN` を Worker secret として設定する。
 4. D1 migration を適用してから Worker を deploy する。
 
-Deploy to Cloudflare ボタンではこの準備を対話形式で行えます。Wrangler を直接使う場合は、リソース作成と ID 設定後に `bun run deploy` を実行します。
+Deploy to Cloudflare ボタンではこの準備を対話形式で行えます。Wrangler を直接使う場合は、リソース作成と ID 設定後に `pnpm run deploy` を実行します。
 
 ページ処理は `NOTION_INDEX_WORK_ITEM_WORKFLOW` を通じて同一 Worker の Workflow entrypoint に分割されます。デプロイ先の Worker 名に依存する Service Binding は使用しません。
 
@@ -118,3 +118,9 @@ Deploy to Cloudflare ボタンではこの準備を対話形式で行えます�
 5. 問題があれば接続先だけを旧 Worker に戻す。旧環境は新環境の検証完了まで削除しない。
 
 チャンク・FTS・Vectorize を再構築するため、旧環境の D1 全体を移設する必要はありません。これにより旧アプリ固有のユーザー、認証、スキル、配布テーブルを新リポジトリに持ち込まずに済みます。
+
+## 開発時のチェック
+
+pnpm 12.21.0 で `pnpm install --frozen-lockfile` を実行します。依存パッケージの新しいバージョンは公開から3日後に採用でき、インストール時のスクリプトは無効です。
+
+`pnpm run check` でまとめて検査します。個別に実行する場合は `pnpm run lint:secrets`（Secretlint）、`pnpm run lint`（Oxlint）、`pnpm run format:check`（Oxfmt）を使います。`pnpm run format` で整形できます。

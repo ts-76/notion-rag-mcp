@@ -165,8 +165,7 @@ describe("Notion index worker HTTP contract", () => {
 
   test("returns Workflow status for a job id", async () => {
     const response = await notionRagMcpApplicationWorker.fetch(
-      new Request("https://index.example.test/reindex-jobs/job-1", {
-      }),
+      new Request("https://index.example.test/reindex-jobs/job-1", {}),
       createEnv({ workflow: new FakeWorkflowBinding({ status: { state: "running" } }) }),
     );
 
@@ -194,8 +193,7 @@ describe("Notion index worker HTTP contract", () => {
 
   test("reports Workflow status failures", async () => {
     const response = await notionRagMcpApplicationWorker.fetch(
-      new Request("https://index.example.test/reindex-jobs/job-1", {
-      }),
+      new Request("https://index.example.test/reindex-jobs/job-1", {}),
       createEnv({ workflow: new FakeWorkflowBinding({ statusError: new Error("status down") }) }),
     );
 

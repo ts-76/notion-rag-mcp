@@ -3,10 +3,7 @@ import { requireNotionRagDb } from "../indexing/storage";
 import { normalizeNotionId } from "../notion/content";
 import type { NotionChunkRow, NotionPageRow } from "./types";
 
-export async function getIndexedNotionPage(
-  env: NotionRagMcpBindings,
-  rawPageId: string,
-) {
+export async function getIndexedNotionPage(env: NotionRagMcpBindings, rawPageId: string) {
   const pageId = normalizeNotionId(rawPageId);
   const db = requireNotionRagDb(env);
   const page = await db

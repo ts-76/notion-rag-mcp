@@ -29,7 +29,9 @@ export async function searchIndexedNotion(input: {
     measure(timings, "fts", () => searchByFts(db, input.query, candidateLimit)),
     measure(timings, "keyword", () => searchByKeyword(db, input.query, candidateLimit)).catch(
       (error) => {
-        console.warn(JSON.stringify({ event: "notion_search_keyword_degraded", error: String(error) }));
+        console.warn(
+          JSON.stringify({ event: "notion_search_keyword_degraded", error: String(error) }),
+        );
         return [] as (NotionChunkRow & NotionPageRow)[];
       },
     ),
@@ -86,14 +88,22 @@ async function searchByVector(input: {
       }
       return vector;
     });
-    const matches = await measure(input.timings, "vectorize", async () =>
-      (await requireVectorize(input.env).query(embedding, {
-        topK: input.candidateLimit,
-        returnMetadata: "all",
-      })).matches,
+    const matches = await measure(
+      input.timings,
+      "vectorize",
+      async () =>
+        (
+          await requireVectorize(input.env).query(embedding, {
+            topK: input.candidateLimit,
+            returnMetadata: "all",
+          })
+        ).matches,
     );
     const rows = await measure(input.timings, "d1VectorRows", () =>
-      getChunksByIds(input.db, matches.map((match) => match.id)),
+      getChunksByIds(
+        input.db,
+        matches.map((match) => match.id),
+      ),
     );
     return {
       matchCount: matches.length,
