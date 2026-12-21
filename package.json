@@ -19,7 +19,7 @@
   "dependencies": {
     "@cloudflare/puppeteer": "^3.0.0",
     "@modelcontextprotocol/server": "^2.0.0",
-    "hono": "^4.13.0",
+    "hono": "^5.0.3",
     "jose": "^6",
     "zod": "^4.4.3"
   },
