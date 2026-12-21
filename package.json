@@ -14,9 +14,9 @@
   },
   "dependencies": {
     "@cloudflare/puppeteer": "^1.1.0",
-    "@cloudflare/workers-oauth-provider": "^0.8.1",
     "@modelcontextprotocol/server": "^2.0.0",
     "hono": "^4.13.0",
+    "jose": "^6",
     "zod": "^4.4.3"
   },
   "devDependencies": {
@@ -31,6 +31,12 @@
     "bindings": {
       "NOTION_API_TOKEN": {
         "description": "Create a Notion internal integration and enter its token. Share the required pages and databases with that integration."
+      },
+      "ACCESS_TEAM_DOMAIN": {
+        "description": "Enter your Cloudflare Zero Trust team domain (for example, example.cloudflareaccess.com). Omit https:// and any trailing slash or path."
+      },
+      "ACCESS_AUD": {
+        "description": "In Cloudflare Zero Trust, go to Access controls > Applications, open the MCP server application with Managed OAuth enabled, and copy its Application Audience (AUD) Tag."
       }
     }
   }

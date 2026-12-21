@@ -20,7 +20,7 @@ Notion を巡回して D1・FTS・Vectorize に索引し、MCP から検索で�
 - Firebase OAuth、組織・ロール別のアクセス制御、管理画面
 - スキルレジストリ、プラグイン配布、アプリ作成レポート
 
-MCP と管理用 REST エンドポイントは `@cloudflare/workers-oauth-provider` により OAuth 2.1 で保護され、Cloudflare Access for SaaS を上流 IdP として使用します。`/health` だけは未認証で公開されます。
+Cloudflare Access の Managed OAuth で MCP クライアントを認証します。Worker は MCP と管理用 REST API の両方で Access の JWT を検証します。
 
 > **費用に関する注意:** Cloudflare Zero Trust Access の Free プランは 50 ユーザーまでです。51 ユーザー以上で利用する場合は有料プランが必要で、従量課金プランは現在 1 ユーザーあたり月額 7 米ドルです。Workers、D1、Vectorize などの利用料金はこれとは別に発生し得ます。料金は変更されるため、導入前に [Cloudflare Zero Trust の料金ページ](https://www.cloudflare.com/plans/zero-trust-services/) を確認してください。
 
@@ -58,29 +58,33 @@ MCP と管理用 REST エンドポイントは `@cloudflare/workers-oauth-provid
 
 Workers Builds のコマンドは、Build command を `bun run build`、Deploy command を `bun run deploy` に設定してください。`build` スクリプトは `wrangler deploy --dry-run` でWorkerをコンパイル・検証し、実際の公開とD1 migrationは `deploy` スクリプトだけが行います。現行Wranglerには `wrangler build` コマンドはありません。
 
-セットアップ画面では `NOTION_API_TOKEN` と後述の Access OAuth secrets を入力します。これらの値はリポジトリには含めず、Worker secret として保存します。Notion integration には対象のページ・データベースを共有してください。
+セットアップ画面では `NOTION_API_TOKEN` を入力します。この値はリポジトリには含めず、Worker secret として保存します。Notion integration には対象のページ・データベースを共有してください。
 
 この標準ボタンは公開 GitHub リポジトリ向けです。現時点の `ts-76/notion-rag-mcp` は非公開のため、第三者向けに配布する前に公開設定へ変更してください。
 
-## Cloudflare Access OAuth
+## Cloudflare Access の Managed OAuth
 
-1. Zero Trust ダッシュボードで **Access for SaaS > Generic OIDC** アプリケーションを作成する。
-2. Callback URL に本番の `https://<worker-host>/callback` を設定する。ローカル検証も行う場合は `http://localhost:8787/callback` も追加する。
-3. OAuth state・grant・token 用の KV namespace を作成し、出力された ID を `wrangler.jsonc` の `OAUTH_KV` に設定する。
-4. Access for SaaS アプリに表示される Client ID、Client secret、Authorization URL、Token URL、JWKS URL を Worker secrets に設定する。
-5. Cookie 署名鍵には十分に長いランダム値を設定する。
+利用者は MCP クライアントに `https://rag.example.com/mcp`（実際の公開 URL に置き換えてください）を登録し、ブラウザで Access にログインします。旧構成から切り替える場合は、保存済みの認証情報を削除して再接続してください。
+
+### 管理者の初期設定
+
+1. Worker と同じ Cloudflare アカウントで専用のホスト名を Worker に割り当てます。Zero Trust の **Access controls → Applications** で、そのホスト全体を対象とする **MCP server** アプリを作成します。管理 API も同じ権限で使えるため、許可ポリシーは対象メンバーに限定してください。
+2. **Advanced settings → Managed OAuth** を有効にして保存します。
+3. Worker に次の2項目を設定します。Wrangler を使う場合は以下のコマンドで値を入力できます。
 
 ```sh
-bunx wrangler kv namespace create OAUTH_KV
-bunx wrangler secret put ACCESS_CLIENT_ID
-bunx wrangler secret put ACCESS_CLIENT_SECRET
-bunx wrangler secret put ACCESS_AUTHORIZATION_URL
-bunx wrangler secret put ACCESS_TOKEN_URL
-bunx wrangler secret put ACCESS_JWKS_URL
-openssl rand -hex 32 | bunx wrangler secret put COOKIE_ENCRYPTION_KEY
+bunx wrangler secret put ACCESS_TEAM_DOMAIN
+bunx wrangler secret put ACCESS_AUD
 ```
 
-OAuth provider は `/authorize`、`/callback`、`/register`、`/token` と discovery metadata を公開します。有効な bearer token がない `/mcp`、`/sources`、`/reindex-jobs` への要求は拒否されます。Access の include/exclude ポリシーで、利用を許可するユーザーまたはグループを制限してください。
+- `ACCESS_TEAM_DOMAIN` は Zero Trust のチームドメインです（例 `example.cloudflareaccess.com`）。`https://` やパスは含めません。
+- `ACCESS_AUD` は作成したアプリの Application Audience (AUD) Tag です。
+
+OAuth の登録、認可、トークン発行は Access が担当します。Worker 用の OAuth クライアント、コールバック URL、Cookie 署名鍵、OAuth 用 KV は不要です。
+
+Worker は `Cf-Access-Jwt-Assertion` の署名、発行元、AUD、有効期限を検証します。設定不足なら 503、JWT がない場合や無効な場合は 401 を返します。Worker の `/health` は検証対象外ですが、ホスト全体に Access を適用すると外部からのヘルスチェックにも認証が必要です。
+
+[Managed OAuth の設定手順](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/managed-oauth/) · [Access JWT の検証](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/)
 
 ## ローカル検証
 
