@@ -17,7 +17,7 @@
     "format:check": "oxfmt --check src"
   },
   "dependencies": {
-    "@cloudflare/puppeteer": "^1.1.0",
+    "@cloudflare/puppeteer": "^3.0.0",
     "@modelcontextprotocol/server": "^2.0.0",
     "hono": "^4.13.0",
     "jose": "^6",
@@ -26,12 +26,12 @@
   "devDependencies": {
     "@secretlint/secretlint-rule-preset-recommend": "13.1.0",
     "@types/node": "^24.0.0",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
     "secretlint": "13.1.0",
     "typescript": "^5.9.3",
     "vitest": "^4.1.8",
-    "wrangler": "^4.114.0",
-    "oxlint": "1.98.0",
-    "oxfmt": "0.83.0"
+    "wrangler": "^4.114.0"
   },
   "cloudflare": {
     "bindings": {
